@@ -26,3 +26,32 @@ So, in general you can avoid using a plugin by doing the following:
 1. Move any `$plugin = array()` definitions from CTools plugin files into a new *_info() hook of your making.
 2. Find the place where previously your module called `ctools_get_plugins()` and change it instead to be `module_invoke_all('your_new_info')`.
 3. If necessary, include a 'file' value in the info hook to point at the plugin file. Then use `module_load_include()` to this file before calling its functions. In the case of Views wizards, that wasn't necessary because they are all classes and use the autoloader to load themselves.
+
+============================================
+Metatag example
+============================================
+
+* Define an info hook that to define everything in the `$plugin` array at the top of
+each ctools plugin file. Add an extra `'class' => 'NAME'` line and add the class
+name.
+
+See examples:
+  `hook_metatag_info()`
+  `hook_field_validation_validator_info()`
+
+(Tip: Include a `modulename.api.php` file to document any hooks.)
+
+* Add a `modulename_get_whatever()` function to call the info hook.
+
+Remove all instances of:
+
+`ctools_include('plugins');`
+
+
+Replace:
+
+`ctools_get_plugins('whatever');`
+
+with:
+
+`modulename_get_whatever()`
