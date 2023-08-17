@@ -1,8 +1,8 @@
 The primary parts of CTools that is not in core are "CTools plugins". The reason we did not include these in core is that they would have been a replacement for all *_info() hooks. And rather than having 2 ways of doing the same thing, we decided to stick with _info() hooks instead of converting them all to plugins. As we only moved a few things from CTools (e.g. Views "wizards" and the handlers from Panels and Page manager), it was much easier and more consistent with core to switch these to info hooks.
 
-So in general, if you're porting a module that used CTools plugins, it's preferable to convert it to using info hooks instead. But for cases where that appears to be difficult, the [Plugin Manager](https://github.com/backdrop-contrib/plugin_manager) is a drop-in replacement for CTools Plugin.
+So in general, if you're porting a module that used CTools plugins, it's preferable to convert it to using info hooks instead. But for cases where that appears to be difficult, the [Plugin Manager](https://github.com/backdrop-contrib/plugin_manager) is a dependency that is drop-in replacement for CTools Plugin. Read the documentation as part of that module on how to switch.
 
-## Example conversion
+## Example conversion to info hooks
 
 Take for example our conversion of Views wizards into Backdrop. In Drupal 7, the existence of a wizard class was done via a file placed in a special directory (views_wizard). Here are the plugins for [node](https://api.drupal.org/api/views/plugins!views_wizard!node.inc/7) and [user](https://api.drupal.org/api/views/plugins!views_wizard!users.inc/7).
 
